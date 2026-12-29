@@ -14,6 +14,7 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+html.lenis { scroll-behavior: auto; }
 body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.6 Outfit, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
 h1, h2, h3, h4 { font-weight: 600; line-height: 1.15; text-wrap: balance; }
@@ -41,7 +42,9 @@ img, svg { display: block; max-width: 100%; height: auto; }
 .titulo p { color: var(--apoio); font-size: 1.1875rem; }
 
 /* Topo, sobre a serra */
-.noite { background: var(--noite) url(imagens/serra.jpg) center / cover no-repeat; color: #fff; }
+.noite { position: relative; overflow: clip; background: var(--noite); color: #fff; }
+.noite > :not(.serra) { position: relative; }
+.serra { position: absolute; inset: -6% -3%; background: url(imagens/serra.jpg) center / cover no-repeat; }
 .noite :focus-visible, .rodape :focus-visible { outline-color: #fff; }
 .topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 28px; padding-block: 20px; }
 .logo { display: flex; align-items: center; gap: 10px; color: #fff; font-size: 1.375rem; font-weight: 300; text-decoration: none; }
@@ -96,9 +99,11 @@ h1 { font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem); line-height: 1; letter-s
 
 /* Tutorial */
 .tutorial { background: var(--nevoa); padding-block: clamp(64px, 8vw, 104px); }
-.partes { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-bottom: 12px; }
-.partes a { padding-block: 6px; }
-.parte { display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px 56px; align-items: start; padding-block: 48px; border-top: 1.5px solid var(--traco); }
+.partes { position: sticky; top: 0; z-index: 1; display: flex; gap: 4px; margin-inline: -14px; padding-block: 12px; background: var(--nevoa); overflow-x: auto; scrollbar-width: none; }
+.partes a { flex: none; padding: 7px 14px; border-radius: 10px; }
+.partes a[aria-current] { background: #d9cbf8; color: var(--tinta); text-decoration: none; }
+.andamento { position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; background: var(--violeta); transform: scaleX(0); transform-origin: 0 50%; }
+.parte { scroll-margin-top: 44px; display: grid; grid-template-columns: 1fr 1.05fr; gap: 28px 56px; align-items: start; padding-block: 48px; border-top: 1.5px solid var(--traco); }
 .parte > div { display: grid; gap: 18px; }
 .parte ol { padding-left: 1.35em; display: grid; gap: 10px; }
 .parte li::marker { font-weight: 600; color: var(--violeta); }
@@ -133,6 +138,11 @@ summary::marker { color: var(--luz); }
 details p { padding: 0 0 22px; max-width: 70ch; }
 .esquema { width: 100%; max-width: 900px; margin-bottom: 44px; }
 .esquema.estreito { display: none; }
+.esquema .imagem { fill: var(--violeta); }
+.esquema .comando { fill: #fff; stroke: var(--violeta); stroke-width: 3; }
+.legenda { margin: -24px 0 16px; }
+.pausar { margin-bottom: 44px; color: var(--violeta); }
+.botao.pausar:hover { background: var(--nevoa); }
 .esquema rect { fill: #fff; stroke: var(--traco); stroke-width: 2; }
 .esquema .forte { fill: var(--violeta); stroke: none; }
 .esquema path { fill: none; stroke: var(--violeta); stroke-width: 3; }
@@ -156,12 +166,18 @@ details p { padding: 0 0 22px; max-width: 70ch; }
 .autor .acoes { margin-top: 8px; }
 .legal { max-width: 80ch; font-size: .9375rem; }
 
+/* Enquanto a animação de abertura não começa (antes.js) */
+.anima h1, .anima .abertura-texto > p, .anima .sala { visibility: hidden; }
+.linha { padding-bottom: .16em; margin-bottom: -.16em; }
+
 @media (max-width: 860px) {
   .abertura, .parte, .conselhos, .colunas, .gente { grid-template-columns: 1fr; }
   .abertura { gap: 44px; }
   .colunas { gap: 26px; }
 }
 @media (max-width: 600px) {
+  .partes { margin-inline: -20px; padding-inline: 6px; }
+  .andamento { display: none; }
   .topo nav { gap: 2px 18px; }
   .arquivos li { flex-direction: column; align-items: stretch; }
   .arquivos .botao { min-width: 0; }

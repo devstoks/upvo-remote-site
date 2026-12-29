@@ -57,6 +57,8 @@ const pedido = document.getElementById('pedido');
 const formulario = document.getElementById('entrar');
 const campo = document.getElementById('nome');
 
+let salaDeExemplo = false; // quem encheu a sala foi a demonstração, não a pessoa
+
 function dizer(texto, ...botoes) {
   const frase = document.createElement('span');
   frase.textContent = texto;
@@ -81,23 +83,29 @@ function esvaziar() {
     lugar.querySelector('b').textContent = 'Lugar livre';
     lugar.querySelector('small').textContent = vazios[i + 1];
   });
+  salaDeExemplo = false;
   dizer('Seu PS5 espera os amigos.');
   campo.focus();
 }
 
-function entrar(nome) {
+function entrar(nome, sozinho) {
   const lugar = lugares.find((l) => !l.classList.contains('ocupado'));
   lugar.classList.add('ocupado', 'chegou');
   lugar.querySelector('b').textContent = nome;
   lugar.querySelector('small').textContent = 'De casa, com o próprio controle';
-  campo.value = '';
+  if (!sozinho) campo.value = '';
+  document.dispatchEvent(new CustomEvent('chegou', { detail: lugar }));
   if (lugares.every((l) => l.classList.contains('ocupado'))) dizer('Os quatro lugares estão cheios.', ['Esvaziar a sala', true, esvaziar]);
-  else { dizer(`${nome} entrou. Chame mais alguém.`); campo.focus(); }
+  else { dizer(`${nome} entrou. Chame mais alguém.`); if (!sozinho) campo.focus(); }
 }
 
 formulario.addEventListener('submit', (e) => {
   e.preventDefault();
-  if (lugares.every((l) => l.classList.contains('ocupado'))) return;
+  if (lugares.every((l) => l.classList.contains('ocupado'))) {
+    if (!salaDeExemplo) return;
+    esvaziar();
+  }
+  salaDeExemplo = false;
   const nome = campo.value.trim() || 'Ana';
   dizer(`${nome} quer entrar`, ['Permitir', false, () => entrar(nome)], ['Recusar', true, () => { dizer(`Você recusou ${nome}.`); campo.focus(); }]);
   pedido.querySelector('button').focus();

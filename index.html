@@ -17,12 +17,21 @@
 <link rel="apple-touch-icon" href="imagens/icone-180.png">
 <link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="antes.js"></script>
+<script src="bibliotecas/gsap.min.js" defer></script>
+<script src="bibliotecas/ScrollTrigger.min.js" defer></script>
+<script src="bibliotecas/SplitText.min.js" defer></script>
+<script src="bibliotecas/DrawSVGPlugin.min.js" defer></script>
+<script src="bibliotecas/MotionPathPlugin.min.js" defer></script>
+<script src="bibliotecas/lenis.min.js" defer></script>
 <script src="app.js" defer></script>
+<script src="animacao.js" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 
 <div class="noite">
+  <div class="serra" aria-hidden="true"></div>
   <header class="topo faixa">
     <a class="logo" href="#inicio"><img src="imagens/marca.svg" alt="" width="34" height="34"><span><b>Upvo</b> remote</span></a>
     <nav aria-label="Principal">
@@ -101,6 +110,7 @@
 
     <nav class="partes" aria-label="Partes do tutorial">
       <a href="#instalar">Instalar</a><a href="#auxiliar">Abrir no PS5</a><a href="#conectar">Conectar e jogar</a><a href="#perfil">Preparar a tela</a><a href="#amigos">Chamar os amigos</a>
+      <i class="andamento" aria-hidden="true"></i>
     </nav>
 
     <article class="parte" id="instalar">
@@ -259,6 +269,8 @@
     <g><rect x="20" y="10" width="300" height="82" rx="16"/><rect class="forte" x="70" y="130" width="200" height="76" rx="14"/><rect x="4" y="270" width="104" height="52" rx="12"/><rect x="118" y="270" width="104" height="52" rx="12"/><rect x="232" y="270" width="104" height="52" rx="12"/><rect class="pontos" x="30" y="364" width="280" height="52" rx="12"/></g>
     <g><text x="170" y="44" class="g">Seu PS5</text><text x="170" y="72">Jogo e Uso Remoto</text><text x="170" y="164" class="g claro">Auxiliar</text><text x="170" y="189" class="claro">do Upvo remote</text><text x="56" y="302">Amigo 1</text><text x="170" y="302">Amigo 2</text><text x="284" y="302">Amigo 3</text><text x="170" y="396">Servidor: só apresenta os dois</text></g>
   </svg>
+  <p class="nota legenda" id="legenda" hidden>Ponto cheio: imagem e som. Ponto vazado: comandos do controle.</p>
+  <button class="botao vazado pausar" id="pausar" type="button" hidden>Pausar animação</button>
   <div class="colunas">
     <div><h3>Privacidade</h3><p>Sem conta, sem anúncio e sem coleta de dados. Pareamentos e chaves ficam no seu aparelho e no seu PS5. Fora de casa, a conexão vai cifrada.</p></div>
     <div><h3>Você decide quem entra</h3><p>O código de amigo só permite pedir. Você aprova, pausa o controle, o teclado ou o mouse de cada pessoa e remove quem quiser.</p></div>
@@ -283,6 +295,7 @@
       <div><dt><a href="https://github.com/AngelLopezTorres/ps5-wireless-pads">ps5-wireless-pads</a>, de AngelLopezTorres, X-F1REBALL-X e sinfiltros</dt><dd>Base dos controles virtuais. GPL-3.0</dd></div>
       <div><dt><a href="https://github.com/ps5-payload-dev/offact">OffAct</a> e <a href="https://github.com/ps5-payload-dev/linkdev">LinkDev</a>, de John Törnblom, e <a href="https://github.com/francoataffarel/ActRemoteLink">ActRemoteLink</a>, de francoataffarel</dt><dd>Referências do pareamento sem PSN. GPL-3.0</dd></div>
       <div><dt><a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a>, de The Outfit Project Authors</dt><dd>A fonte do app e deste site. OFL-1.1</dd></div>
+      <div><dt><a href="https://gsap.com">GSAP</a>, da GreenSock, e <a href="https://github.com/darkroomengineering/lenis">Lenis</a>, da darkroom.engineering</dt><dd>As animações deste site. Licença padrão da GSAP e MIT</dd></div>
     </dl>
     <p class="nota">Também usa Mbed TLS, nanopb, Jerasure, GF-Complete, FFmpeg, PyAV, Qt, SDL, boringtun, smoltcp, rustls e outros. A lista completa, com as licenças, está em <a href="https://github.com/devstoks/upvo-remote/blob/main/CREDITS.md">CREDITS.md</a>. O <a href="https://github.com/devstoks/upvo-remote">código-fonte</a> desta versão é público, sob as mesmas licenças.</p>
   </div>
