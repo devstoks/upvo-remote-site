@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upvo remote: seu PS5 em qualquer lugar, com os amigos</title>
+<meta name="description" content="Jogue no seu PS5 desbloqueado pelo Mac, Windows ou Android, sem entrar na PSN. E chame até três amigos, cada um da própria casa, com um controle só dele. Grátis e de código aberto.">
+<meta name="theme-color" content="#1B0B3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Quatro amigos, quatro casas, um PS5.">
+<meta property="og:description" content="Upvo remote: Remote Play para PS5 desbloqueado, com amigos de qualquer internet. Grátis e de código aberto.">
+<meta property="og:image" content="https://raw.githubusercontent.com/devstoks/upvo-remote/main/docs/imagens/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@distopkis">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="imagens/icone-180.png">
+<link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Ir para o conteúdo</a>
+
+<div class="noite">
+  <header class="topo faixa">
+    <a class="logo" href="#inicio"><img src="imagens/marca.svg" alt="" width="34" height="34"><span><b>Upvo</b> remote</span></a>
+    <nav aria-label="Principal">
+      <a href="#baixar">Baixar</a>
+      <a href="#tutorial">Tutorial</a>
+      <a href="#problemas">Problemas</a>
+      <a href="#creditos">Créditos</a>
+      <a href="https://github.com/devstoks/upvo-remote">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+  <section class="abertura faixa" id="inicio">
+    <div class="abertura-texto">
+      <h1>Quatro amigos, quatro casas, um PS5.</h1>
+      <p>O Upvo remote leva o seu PS5 desbloqueado para o Mac, o Windows e o Android, sem entrar na PSN. Cada amigo entra da própria internet, com um controle só dele.</p>
+      <p class="acoes">
+        <a class="botao" href="#baixar">Baixar grátis</a>
+        <a class="botao vazado" href="#tutorial">Ver o tutorial</a>
+      </p>
+      <p class="aviso">Versão beta, para um PS5 que já tem jailbreak. O projeto não inclui jailbreak nem jogos.</p>
+    </div>
+
+    <div class="sala" id="sala">
+      <div class="tv">
+        <h2>Quem está no PS5</h2>
+        <ol class="lugares" id="lugares">
+          <li class="ocupado"><span class="leds" data-jogador="1" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="quem"><b>Você</b><small>Na TV, com o DualSense</small></span></li>
+          <li><span class="leds" data-jogador="2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="quem"><b>Lugar livre</b><small>Primeiro amigo</small></span></li>
+          <li><span class="leds" data-jogador="3" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="quem"><b>Lugar livre</b><small>Segundo amigo</small></span></li>
+          <li><span class="leds" data-jogador="4" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="quem"><b>Lugar livre</b><small>Terceiro amigo</small></span></li>
+        </ol>
+        <div class="pedido" id="pedido" role="status"></div>
+      </div>
+      <form class="entrar" id="entrar">
+        <label for="nome">Teste o pedido de entrada com o seu nome</label>
+        <div><input id="nome" name="nome" maxlength="16" autocomplete="off" placeholder="Por exemplo, Ana"><button class="botao" type="submit">Pedir para entrar</button></div>
+        <small>É uma simulação nesta página. Nada é enviado.</small>
+      </form>
+    </div>
+  </section>
+</div>
+
+<section class="faixa baixar" id="baixar">
+  <div class="titulo">
+    <h2>Baixar</h2>
+    <p id="versao">Versão 0.9.9. Você precisa do programa do seu aparelho e do auxiliar do PS5.</p>
+  </div>
+  <ul class="arquivos">
+    <li data-sistema="mac">
+      <div><h3>Mac</h3><p>Chip Apple (M1 ou mais novo) e macOS 15 ou mais novo</p></div>
+      <a class="botao" data-arquivo="macos-arm64.zip" href="https://github.com/devstoks/upvo-remote/releases/latest">Baixar para Mac <span></span></a>
+    </li>
+    <li data-sistema="windows">
+      <div><h3>Windows</h3><p>Windows 10 ou 11, de 64 bits</p></div>
+      <a class="botao" data-arquivo="windows-x64.zip" href="https://github.com/devstoks/upvo-remote/releases/latest">Baixar para Windows <span></span></a>
+    </li>
+    <li data-sistema="android">
+      <div><h3>Android</h3><p>Android 7 ou mais novo, com processador ARM</p></div>
+      <a class="botao" data-arquivo="android.apk" href="https://github.com/devstoks/upvo-remote/releases/latest">Baixar para Android <span></span></a>
+    </li>
+    <li data-sistema="ps5">
+      <div><h3>PS5</h3><p>O auxiliar, aberto no console pelo Payload Manager. Testado no firmware 14.23 com ElNino. O app do computador também envia o auxiliar por você</p></div>
+      <a class="botao" data-arquivo=".elf" href="https://github.com/devstoks/upvo-remote/releases/latest">Baixar para PS5 <span></span></a>
+    </li>
+  </ul>
+  <p class="nota">Todos os arquivos vêm das <a href="https://github.com/devstoks/upvo-remote/releases">versões publicadas no GitHub</a>, com o código que os gerou. Depois de instalado, o app procura as próximas versões sozinho.</p>
+</section>
+
+<section class="tutorial" id="tutorial">
+  <div class="faixa">
+    <div class="titulo">
+      <h2>Tutorial</h2>
+      <p>Da instalação à partida com os amigos. As três primeiras partes levam você ao seu PS5. As duas últimas trazem os amigos.</p>
+    </div>
+
+    <nav class="partes" aria-label="Partes do tutorial">
+      <a href="#instalar">Instalar</a><a href="#auxiliar">Abrir no PS5</a><a href="#conectar">Conectar e jogar</a><a href="#perfil">Preparar a tela</a><a href="#amigos">Chamar os amigos</a>
+    </nav>
+
+    <article class="parte" id="instalar">
+      <div>
+        <h3>1. Instale no seu aparelho</h3>
+        <div class="abas" role="tablist" aria-label="Seu aparelho">
+          <button role="tab" id="aba-mac" aria-controls="passos-mac" aria-selected="true">Mac</button>
+          <button role="tab" id="aba-windows" aria-controls="passos-windows" aria-selected="false" tabindex="-1">Windows</button>
+          <button role="tab" id="aba-android" aria-controls="passos-android" aria-selected="false" tabindex="-1">Android</button>
+        </div>
+        <ol role="tabpanel" id="passos-mac" aria-labelledby="aba-mac" tabindex="0">
+          <li>Abra o zip e arraste <b>Upvo remote</b> para <b>Aplicativos</b>.</li>
+          <li>Abra o app. Se o Mac bloquear, vá em <b>Ajustes do Sistema &gt; Privacidade e Segurança</b> e escolha <b>Abrir Mesmo Assim</b>. O app não tem a assinatura paga da Apple.</li>
+          <li>Permita o acesso à <b>rede local</b>. Sem isso ele não acha o PS5.</li>
+        </ol>
+        <ol role="tabpanel" id="passos-windows" aria-labelledby="aba-windows" tabindex="0" hidden>
+          <li>Extraia a <b>pasta inteira</b> do zip e abra <b>UPVORemote.exe</b>.</li>
+          <li>Se o SmartScreen avisar, escolha <b>Mais informações &gt; Executar assim mesmo</b>.</li>
+          <li>Se o Firewall perguntar, marque redes <b>privadas e públicas</b> e permita.</li>
+        </ol>
+        <ol role="tabpanel" id="passos-android" aria-labelledby="aba-android" tabindex="0" hidden>
+          <li>Abra o arquivo <b>.apk</b> que você baixou.</li>
+          <li>Quando o Android pedir, permita a instalação por essa fonte.</li>
+        </ol>
+      </div>
+      <figure><img src="imagens/mac-inicio.webp" width="1180" height="760" loading="lazy" alt="Menu principal no computador, com Meu PS5, PS5 de um amigo e a lista de amigos"><figcaption>O menu principal no computador</figcaption></figure>
+    </article>
+
+    <article class="parte" id="auxiliar">
+      <div>
+        <h3>2. Abra o auxiliar no PS5</h3>
+        <ol>
+          <li>Carregue o jailbreak e entre no perfil com que você quer jogar.</li>
+          <li>Abra o arquivo <b>.elf</b> pelo <b>Payload Manager</b>.</li>
+          <li>A TV mostra o <b>endereço do PS5</b> e um <b>código de 6 números</b>. O ícone <b>Upvo remote</b> aparece na tela inicial.</li>
+        </ol>
+        <p class="dica">Faça isso de novo sempre que o PS5 reiniciar, depois do jailbreak. O código de 6 números dá acesso de dono: não passe para ninguém.</p>
+      </div>
+      <figure><img src="imagens/ps5-inicio.webp" width="1280" height="720" loading="lazy" alt="Página do Upvo remote na TV, com endereço do console e código de confiança"><figcaption>O que aparece na TV</figcaption></figure>
+    </article>
+
+    <article class="parte" id="conectar">
+      <div>
+        <h3>3. Conecte e jogue</h3>
+        <ol>
+          <li>No computador, abra <b>Configuração do console</b>, digite o endereço que está na TV e escolha <b>Encontrar console</b>. No Android, toque em <b>Conectar meu PS5</b>.</li>
+          <li>Digite o código de 6 números. Só é pedido na primeira vez.</li>
+          <li>Escolha <b>Parear localmente</b>. No Android isso é automático.</li>
+          <li>Escolha <b>Começar a jogar</b> ou, no Android, <b>Jogar</b>.</li>
+        </ol>
+        <p class="dica">Na primeira vez, o app e o PS5 precisam estar na mesma rede. Para jogar da rua depois, ative <b>Jogar fora de casa</b> enquanto ainda está em casa.</p>
+        <p class="cuidado">Se o app propuser criar um ID local para o perfil, os saves que já existem nele podem ficar inacessíveis. Use um perfil novo ou sem saves importantes.</p>
+      </div>
+      <figure><img src="imagens/mac-console-1-procurar.webp" width="1180" height="820" loading="lazy" alt="Passo Encontrar, com o campo do endereço do console"><figcaption>Configuração do console, primeiro passo</figcaption></figure>
+    </article>
+
+    <article class="parte" id="perfil">
+      <div>
+        <h3>4. Prepare um perfil para a tela</h3>
+        <p>O PS5 desliga o controle do perfil que o Uso Remoto usa. Por isso a tela dos amigos precisa de um <b>segundo perfil</b>, que não seja o seu. É só uma vez.</p>
+        <ol>
+          <li>Com o seu perfil, abra <b>Upvo remote &gt; Amigos</b> no PS5.</li>
+          <li>Troque para outro perfil do console, um que já existe ou um novo, sem senha de login, e abra a mesma página.</li>
+          <li>Espere o aviso de que a <b>tela dos amigos está pronta</b>. Se aparecer <b>Usar na tela</b>, escolha e siga o que a página pedir.</li>
+          <li>Volte para o seu perfil. A página deve dizer <b>Tela pronta com o perfil</b> e o nome do outro.</li>
+        </ol>
+      </div>
+      <figure><img src="imagens/ps5-amigos.webp" width="1280" height="720" loading="lazy" alt="Página Amigos no PS5, com o pedido de João e o código para convidar"><figcaption>A página Amigos no PS5</figcaption></figure>
+    </article>
+
+    <article class="parte" id="amigos">
+      <div>
+        <h3>5. Chame os amigos</h3>
+        <div class="dois">
+          <div>
+            <h4>Dono do PS5</h4>
+            <ol>
+              <li>Em <b>Upvo remote &gt; Amigos</b>, no PS5, veja o código.</li>
+              <li>Mande para um amigo. Cada código serve para <b>uma pessoa</b>, e depois aparece outro.</li>
+              <li>Quando o pedido chegar, escolha <b>Permitir</b>.</li>
+            </ol>
+          </div>
+          <div>
+            <h4>Quem vai entrar</h4>
+            <ol>
+              <li>Abra o Upvo remote e escolha <b>Entrar no PS5 de um amigo</b>.</li>
+              <li>Digite seu nome e o código.</li>
+              <li>Escolha <b>Ver a tela</b> ou <b>Só o controle</b>.</li>
+              <li>Se o PS5 perguntar quem é você, aperte <b>PS</b> e escolha um perfil livre.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <figure><img src="imagens/mac-amigo-pergunta.webp" width="1180" height="620" loading="lazy" alt="Pergunta ao amigo: ver a tela ou usar só o controle"><figcaption>O que o amigo vê depois de aprovado</figcaption></figure>
+    </article>
+
+    <div class="mapa">
+      <h3>Quem fica em qual perfil</h3>
+      <p>Para jogar em quatro, o PS5 precisa de quatro perfis e de um jogo que aceite quatro controles no mesmo console.</p>
+      <div class="rolar" tabindex="0" role="region" aria-label="Tabela de perfis">
+      <table>
+        <thead><tr><th scope="col">Lugar</th><th scope="col">Quem joga</th><th scope="col">Perfil no PS5</th></tr></thead>
+        <tbody>
+          <tr><td><span class="leds aceso" data-jogador="1" aria-label="Jogador 1"><i></i><i></i><i></i><i></i><i></i></span></td><td>Você, na TV</td><td>O seu</td></tr>
+          <tr><td><span class="leds aceso" data-jogador="2" aria-label="Jogador 2"><i></i><i></i><i></i><i></i><i></i></span></td><td>O primeiro amigo que entrar</td><td>O da tela, sem escolher nada</td></tr>
+          <tr><td><span class="leds aceso" data-jogador="3" aria-label="Jogador 3"><i></i><i></i><i></i><i></i><i></i></span></td><td>O segundo amigo</td><td>Um terceiro perfil</td></tr>
+          <tr><td><span class="leds aceso" data-jogador="4" aria-label="Jogador 4"><i></i><i></i><i></i><i></i><i></i></span></td><td>O terceiro amigo</td><td>Um quarto perfil</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faixa rede" id="rede">
+  <div class="titulo">
+    <h2>Para jogar sem atraso</h2>
+    <p>Quase sempre que o controle parece atrasado, é a imagem que chega tarde.</p>
+  </div>
+  <ul class="conselhos">
+    <li><b>PS5 no cabo.</b> É o que mais ajuda. Nos amigos, use cabo ou Wi-Fi de 5 GHz.</li>
+    <li><b>Cerca de 4 Mbps de envio por amigo</b> na internet do dono, ou 12 com três. Se faltar, a qualidade baixa sozinha.</li>
+    <li><b>Todos na versão mais nova.</b> Desde a 0.9.9 a imagem vai em UDP, e um pedaço perdido não segura o resto.</li>
+    <li><b>Downloads e envios em pausa</b> na casa do dono durante a partida.</li>
+  </ul>
+</section>
+
+<section class="problemas" id="problemas">
+  <div class="faixa">
+    <div class="titulo"><h2>Problemas comuns</h2></div>
+    <div class="perguntas">
+      <details><summary>O código do amigo funciona, mas não conecta</summary><p>As duas internets não se ligaram direto. No Windows, escolha <b>Liberar no Firewall do Windows</b> e peça para entrar de novo. No roteador do PS5, ligue o <b>UPnP</b> ou abra a porta <b>UDP 41701</b> para o endereço do PS5. Se a operadora usa <b>CGNAT</b>, peça um IP público.</p></details>
+      <details><summary>Meu controle desliga quando um amigo abre a tela</summary><p>A tela está usando o seu perfil. <a href="#perfil">Prepare um segundo perfil</a> e ela passa a usar o outro.</p></details>
+      <details><summary>O app não acha o PS5</summary><p>Confira se o auxiliar está aberto no PS5 e se os dois estão na mesma rede. No Mac, veja <b>Ajustes do Sistema &gt; Privacidade e Segurança &gt; Rede Local</b>.</p></details>
+      <details><summary>A tela demora para abrir ou não abre</summary><p>Com o segundo perfil pronto, ela já fica aberta enquanto houver amigos na sala. Se falhar, abra <b>Registro</b> no PS5 logo depois: a página diz em que passo parou.</p></details>
+      <details><summary>O Windows baixa a atualização e volta na versão antiga</summary><p>Isso acontecia até a versão 0.9.7. Baixe o zip novo uma vez, à mão. Daí em diante o botão funciona.</p></details>
+      <details><summary>O jogo não separa os jogadores</summary><p>Cada pessoa precisa apertar <b>PS</b> e escolher um perfil diferente. O primeiro amigo já entra no perfil da tela.</p></details>
+    </div>
+    <p class="nota">Não resolveu? <a href="https://github.com/devstoks/upvo-remote/issues">Abra uma issue no GitHub</a> com uma foto da página Registro do PS5. Nunca mostre o código de 6 números. Há mais respostas no <a href="https://github.com/devstoks/upvo-remote#problemas-comuns">README</a>.</p>
+  </div>
+</section>
+
+<section class="faixa como" id="como">
+  <div class="titulo">
+    <h2>Como funciona</h2>
+    <p>O Uso Remoto do PS5 atende um aparelho só. O auxiliar se torna esse aparelho, dentro do próprio console, e repassa a imagem a cada amigo.</p>
+  </div>
+  <svg class="esquema largo" viewBox="0 0 900 330" role="img" aria-labelledby="esquema-t">
+    <title id="esquema-t">O auxiliar no PS5 envia imagem e som a cada amigo e recebe os controles. O servidor só apresenta os aparelhos.</title>
+    <g class="linhas"><path d="M330 165H410"/><path d="M590 140C660 140 640 55 710 55"/><path d="M590 165H710"/><path d="M590 190C660 190 640 275 710 275"/><path class="pontos" d="M500 210V262"/></g>
+    <g class="caixas"><rect x="20" y="70" width="310" height="190" rx="22"/><rect class="forte" x="410" y="120" width="180" height="90" rx="16"/><rect x="710" y="25" width="170" height="60" rx="12"/><rect x="710" y="135" width="170" height="60" rx="12"/><rect x="710" y="245" width="170" height="60" rx="12"/><rect class="pontos" x="370" y="262" width="260" height="56" rx="12"/></g>
+    <g class="textos"><text x="175" y="125" class="g">Seu PS5</text><text x="175" y="165">Jogo e Uso Remoto</text><text x="175" y="200">Controles dos amigos,</text><text x="175" y="224">como se estivessem aí</text><text x="500" y="160" class="g claro">Auxiliar</text><text x="500" y="187" class="claro">do Upvo remote</text><text x="795" y="61">Amigo 1</text><text x="795" y="171">Amigo 2</text><text x="795" y="281">Amigo 3</text><text x="500" y="296">Servidor: só apresenta os dois</text></g>
+  </svg>
+  <svg class="esquema estreito" viewBox="0 0 340 430" role="img" aria-label="O auxiliar no PS5 envia imagem e som a cada amigo e recebe os controles. O servidor só apresenta os aparelhos.">
+    <g><path d="M170 92V130"/><path d="M130 206C130 240 56 236 56 270"/><path d="M170 206V270"/><path d="M210 206C210 240 284 236 284 270"/><path class="pontos" d="M170 322V364"/></g>
+    <g><rect x="20" y="10" width="300" height="82" rx="16"/><rect class="forte" x="70" y="130" width="200" height="76" rx="14"/><rect x="4" y="270" width="104" height="52" rx="12"/><rect x="118" y="270" width="104" height="52" rx="12"/><rect x="232" y="270" width="104" height="52" rx="12"/><rect class="pontos" x="30" y="364" width="280" height="52" rx="12"/></g>
+    <g><text x="170" y="44" class="g">Seu PS5</text><text x="170" y="72">Jogo e Uso Remoto</text><text x="170" y="164" class="g claro">Auxiliar</text><text x="170" y="189" class="claro">do Upvo remote</text><text x="56" y="302">Amigo 1</text><text x="170" y="302">Amigo 2</text><text x="284" y="302">Amigo 3</text><text x="170" y="396">Servidor: só apresenta os dois</text></g>
+  </svg>
+  <div class="colunas">
+    <div><h3>Privacidade</h3><p>Sem conta, sem anúncio e sem coleta de dados. Pareamentos e chaves ficam no seu aparelho e no seu PS5. Fora de casa, a conexão vai cifrada.</p></div>
+    <div><h3>Você decide quem entra</h3><p>O código de amigo só permite pedir. Você aprova, pausa o controle, o teclado ou o mouse de cada pessoa e remove quem quiser.</p></div>
+    <div><h3>O que ainda é beta</h3><p>Testado em um PS5 com firmware 14.23. A partida com quatro jogadores ao mesmo tempo ainda precisa de confirmação no console. De longe, algumas redes bloqueiam a ligação direta.</p></div>
+  </div>
+</section>
+
+<section class="creditos" id="creditos">
+  <div class="faixa">
+    <div class="titulo">
+      <h2>Créditos</h2>
+      <p>O Upvo remote é uma versão modificada de projetos de código aberto. Ele só existe por causa destas pessoas. Nenhuma delas endossa esta versão.</p>
+    </div>
+    <dl class="gente">
+      <div><dt><a href="https://github.com/saawant12/orbit-play-ps5">Orbit Play</a>, de saawant12</dt><dd>A base de tudo: app de computador, auxiliar do PS5 e Orbit Link. AGPL-3.0 e GPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/yazanj082/momiji">Momiji</a>, de Yazan Jarrar</dt><dd>Base do app Android. AGPL-3.0</dd></div>
+      <div><dt><a href="https://git.sr.ht/~thestr4ng3r/chiaki">Chiaki</a>, de Florian Märkl</dt><dd>O protocolo de Remote Play. AGPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/streetpea/chiaki-ng">chiaki-ng</a>, de Street Pea</dt><dd>A continuação do Chiaki. AGPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/SalamiTheMan/chiaki-ng-android-extended">chiaki-ng-android-extended</a>, de SalamiTheMan</dt><dd>A versão Android do chiaki-ng. AGPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/Rothen/chiaki-py">chiaki-py</a>, de Rothen</dt><dd>O motor de vídeo no computador</dd></div>
+      <div><dt><a href="https://github.com/ps5-payload-dev/sdk">PS5 Payload SDK</a>, de John Törnblom e colaboradores</dt><dd>Compila o auxiliar. O suporte ao firmware 14.23 é de EchoStretch. GPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/AngelLopezTorres/ps5-wireless-pads">ps5-wireless-pads</a>, de AngelLopezTorres, X-F1REBALL-X e sinfiltros</dt><dd>Base dos controles virtuais. GPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/ps5-payload-dev/offact">OffAct</a> e <a href="https://github.com/ps5-payload-dev/linkdev">LinkDev</a>, de John Törnblom, e <a href="https://github.com/francoataffarel/ActRemoteLink">ActRemoteLink</a>, de francoataffarel</dt><dd>Referências do pareamento sem PSN. GPL-3.0</dd></div>
+      <div><dt><a href="https://github.com/Outfitio/Outfit-Fonts">Outfit</a>, de The Outfit Project Authors</dt><dd>A fonte do app e deste site. OFL-1.1</dd></div>
+    </dl>
+    <p class="nota">Também usa Mbed TLS, nanopb, Jerasure, GF-Complete, FFmpeg, PyAV, Qt, SDL, boringtun, smoltcp, rustls e outros. A lista completa, com as licenças, está em <a href="https://github.com/devstoks/upvo-remote/blob/main/CREDITS.md">CREDITS.md</a>. O <a href="https://github.com/devstoks/upvo-remote">código-fonte</a> desta versão é público, sob as mesmas licenças.</p>
+  </div>
+</section>
+</main>
+
+<footer class="rodape">
+  <div class="faixa">
+    <div class="autor">
+      <h2>Feito por Theeus</h2>
+      <p>No canal eu falo dos meus projetos, das minhas ideias e da minha carreira.</p>
+      <p class="acoes"><a class="botao" href="https://www.youtube.com/@o.theeus">Ver o canal no YouTube</a><a class="botao vazado" href="https://x.com/distopkis">Seguir no X</a><a class="botao vazado" href="https://github.com/devstoks/upvo-remote">Código no GitHub</a></p>
+    </div>
+    <p class="legal">"PlayStation", "PS5" e "DualSense" são marcas da Sony Interactive Entertainment, que não tem vínculo com este projeto. Use somente em um console seu e respeite as leis do seu país.</p>
+  </div>
+</footer>
+</body>
+</html>
