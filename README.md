@@ -7,7 +7,7 @@ HTML, CSS e JavaScript puros, sem instalação nem etapa de build.
 | --- | --- |
 | `index.html` | Todo o conteúdo |
 | `style.css` | Aparência |
-| `app.js` | Botões de download, abas do tutorial e a simulação do topo |
+| `app.js` | Botões de download, abas do tutorial e as duas simulações |
 | `animacao.js`, `antes.js` | Todas as animações. Sem elas o site continua completo |
 | `bibliotecas` | [GSAP](https://gsap.com) 3.15.1 ([licença padrão](https://gsap.com/standard-license), grátis) e [Lenis](https://github.com/darkroomengineering/lenis) 1.3.32 (MIT) |
 | `imagens`, `fontes`, `icone.svg` | Telas do app, marca e a fonte Outfit ([OFL-1.1](fontes/OFL.txt)) |

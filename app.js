@@ -50,7 +50,17 @@ abas.forEach((aba, i) => {
 });
 if (sistema) abrir(document.getElementById(`aba-${sistema}`));
 
-/* A sala do topo: uma simulação do pedido, da aprovação e do lugar que acende */
+/* A cena do topo: os quatro jeitos de jogar */
+const modos = [...document.querySelectorAll('.modos button')];
+function mostrarModo(modo) {
+  for (const botao of modos) botao.setAttribute('aria-pressed', botao.dataset.modo === modo);
+  for (const legenda of document.querySelectorAll('#legendas p')) legenda.hidden = legenda.dataset.modo !== modo;
+  document.getElementById('desenho').dataset.modo = modo;
+  document.dispatchEvent(new CustomEvent('modo', { detail: modo }));
+}
+for (const botao of modos) botao.addEventListener('click', () => mostrarModo(botao.dataset.modo));
+
+/* A sala dos amigos: uma simulação do pedido, da aprovação e do lugar que acende */
 const lugares = [...document.querySelectorAll('#lugares li')];
 const vazios = lugares.map((l) => l.querySelector('small').textContent);
 const pedido = document.getElementById('pedido');

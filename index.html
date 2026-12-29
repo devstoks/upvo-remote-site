@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Upvo remote: seu PS5 em qualquer lugar, com os amigos</title>
-<meta name="description" content="Jogue no seu PS5 desbloqueado pelo Mac, Windows ou Android, sem entrar na PSN. E chame até três amigos, cada um da própria casa, com um controle só dele. Grátis e de código aberto.">
+<title>Upvo remote: seu PS5 onde você estiver</title>
+<meta name="description" content="Jogue no seu PS5 desbloqueado pelo Mac, Windows ou Android: de outro cômodo, fora de casa ou sem internet. Sozinho ou com até três amigos. Grátis e de código aberto.">
 <meta name="theme-color" content="#1B0B3A">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Quatro amigos, quatro casas, um PS5.">
-<meta property="og:description" content="Upvo remote: Remote Play para PS5 desbloqueado, com amigos de qualquer internet. Grátis e de código aberto.">
+<meta property="og:title" content="Seu PS5 onde você estiver.">
+<meta property="og:description" content="De outro cômodo, fora de casa ou sem internet. Sozinho ou com até três amigos. Grátis e de código aberto.">
 <meta property="og:image" content="https://raw.githubusercontent.com/devstoks/upvo-remote/main/docs/imagens/compartilhar.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@distopkis">
@@ -46,8 +46,8 @@
   <main id="conteudo">
   <section class="abertura faixa" id="inicio">
     <div class="abertura-texto">
-      <h1>Quatro amigos, quatro casas, um PS5.</h1>
-      <p>O Upvo remote leva o seu PS5 desbloqueado para o Mac, o Windows e o Android, sem entrar na PSN. Cada amigo entra da própria internet, com um controle só dele.</p>
+      <h1>Seu PS5 onde você estiver.</h1>
+      <p>Jogue do quarto, da rua ou com a internet de casa fora do ar, no Mac, no Windows ou no Android. Sozinho ou com até três amigos, sem entrar na PSN.</p>
       <p class="acoes">
         <a class="botao" href="#baixar">Baixar grátis</a>
         <a class="botao vazado" href="#tutorial">Ver o tutorial</a>
@@ -55,6 +55,52 @@
       <p class="aviso">Versão beta, para um PS5 que já tem jailbreak. O projeto não inclui jailbreak nem jogos.</p>
     </div>
 
+    <div class="cena" id="cena">
+      <div class="modos" role="group" aria-label="Jeitos de jogar">
+        <button type="button" data-modo="casa" aria-pressed="true">Outro cômodo</button>
+        <button type="button" data-modo="fora" aria-pressed="false">Fora de casa</button>
+        <button type="button" data-modo="sem" aria-pressed="false">Sem internet</button>
+        <button type="button" data-modo="amigos" aria-pressed="false">Com amigos</button>
+      </div>
+      <svg id="desenho" data-modo="casa" viewBox="0 0 570 372" aria-hidden="true">
+        <path class="casa" d="M24 172L190 66L356 172V352H24Z"/><path class="casa" d="M190 204V352"/>
+        <g class="fios">
+          <path data-em="casa fora sem amigos" d="M100 236C100 184 122 164 162 164"/>
+          <path data-em="casa sem" d="M218 164C258 164 273 188 273 226"/>
+          <path data-em="fora amigos" d="M218 158C300 140 312 66 388 66"/>
+          <path data-em="fora" d="M452 100V212"/>
+          <path data-em="amigos" d="M436 100C436 160 404 160 404 224"/>
+          <path data-em="amigos" d="M454 100C454 150 466 170 466 224"/>
+          <path data-em="amigos" d="M472 100C472 160 528 160 528 224"/>
+        </g>
+        <g id="pontos"></g>
+        <g class="nuvem"><path d="M408 100a28 28 0 0 1-5-55a40 40 0 0 1 74-14a34 34 0 0 1 17 69z"/><text x="446" y="78">Internet</text><path class="corte" data-em="sem" d="M392 112L512 14"/></g>
+        <g><path class="roteador" d="M174 152L167 134M206 152L213 134"/><rect class="roteador" x="162" y="152" width="56" height="24" rx="7"/><text x="190" y="124">Rede</text></g>
+        <g><rect class="ps5" x="52" y="236" width="96" height="46" rx="10"/><text x="100" y="267" class="forte">PS5</text><text x="100" y="328">Sala</text></g>
+        <g class="aparelho" data-em="casa sem"><rect x="241" y="226" width="64" height="44" rx="6"/><path d="M230 277H316"/></g>
+        <text x="273" y="328">Quarto</text>
+        <g class="aparelho" data-em="fora"><rect x="433" y="212" width="38" height="66" rx="8"/></g><text data-em="fora" x="452" y="314">Você, na rua</text>
+        <g class="aparelho" data-em="amigos"><rect x="388" y="224" width="32" height="56" rx="7"/></g><text data-em="amigos" x="404" y="314">Ana</text>
+        <g class="aparelho" data-em="amigos"><rect x="450" y="224" width="32" height="56" rx="7"/></g><text data-em="amigos" x="466" y="314">João</text>
+        <g class="aparelho" data-em="amigos"><rect x="512" y="224" width="32" height="56" rx="7"/></g><text data-em="amigos" x="528" y="314">Bia</text>
+      </svg>
+      <div class="legendas" id="legendas">
+        <p data-modo="casa"><b>A TV está ocupada? Continue no quarto.</b> A imagem vai do PS5 ao seu computador ou celular pela rede da casa, sem passar pela internet.</p>
+        <p data-modo="fora" hidden><b>Longe de casa, o PS5 vai junto.</b> Ative Jogar fora de casa uma vez e abra o app onde estiver. A ligação é direta e cifrada.</p>
+        <p data-modo="sem" hidden><b>A internet caiu? Continue jogando.</b> Com o Modo local, basta o roteador ligado. Vale para os jogos que rodam sem internet.</p>
+        <p data-modo="amigos" hidden><b>Até três amigos no mesmo PS5.</b> Cada um entra da própria casa, com um controle só dele.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="juntos" id="juntos">
+  <div class="faixa">
+    <div class="titulo">
+      <h2>Quatro amigos, quatro casas, um PS5.</h2>
+      <p>Quando quiser companhia, mande um código. O amigo pede para entrar, você permite, e ele joga da própria internet como se estivesse no seu sofá.</p>
+      <p class="acoes"><a class="botao vazado" href="#amigos">Como chamar os amigos</a></p>
+    </div>
     <div class="sala" id="sala">
       <div class="tv">
         <h2>Quem está no PS5</h2>
@@ -72,8 +118,8 @@
         <small>É uma simulação nesta página. Nada é enviado.</small>
       </form>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
 <section class="faixa baixar" id="baixar">
   <div class="titulo">
@@ -105,7 +151,7 @@
   <div class="faixa">
     <div class="titulo">
       <h2>Tutorial</h2>
-      <p>Da instalação à partida com os amigos. As três primeiras partes levam você ao seu PS5. As duas últimas trazem os amigos.</p>
+      <p>Da instalação à partida com os amigos. Para jogar sozinho, bastam as três primeiras partes. As duas últimas trazem os amigos.</p>
     </div>
 
     <nav class="partes" aria-label="Partes do tutorial">
@@ -162,6 +208,7 @@
           <li>Escolha <b>Começar a jogar</b> ou, no Android, <b>Jogar</b>.</li>
         </ol>
         <p class="dica">Na primeira vez, o app e o PS5 precisam estar na mesma rede. Para jogar da rua depois, ative <b>Jogar fora de casa</b> enquanto ainda está em casa.</p>
+        <p class="dica">Se a internet cair, ligue o <b>Modo local</b> no menu principal do computador ou no app do Android. O app fala com o PS5 só pelo roteador.</p>
         <p class="cuidado">Se o app propuser criar um ID local para o perfil, os saves que já existem nele podem ficar inacessíveis. Use um perfil novo ou sem saves importantes.</p>
       </div>
       <figure><img src="imagens/mac-console-1-procurar.webp" width="1180" height="820" loading="lazy" alt="Passo Encontrar, com o campo do endereço do console"><figcaption>Configuração do console, primeiro passo</figcaption></figure>

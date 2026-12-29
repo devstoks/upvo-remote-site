@@ -16,6 +16,8 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
   gsap.ticker.lagSmoothing(0);
 
   const demonstracao = abertura();
+  const pararCena = cena();
+  const pararSala = salaDosAmigos();
   titulos();
   listas();
   tutorial();
@@ -26,25 +28,87 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
     gsap.ticker.remove(quadro);
     lenis.destroy();
     demonstracao();
+    pararCena();
+    pararSala();
     parar();
   };
 });
 
-/* Abertura: o título sobe linha a linha, a sala chega e os amigos entram sozinhos uma vez */
+/* Abertura: o título sobe linha a linha e a cena chega */
 function abertura() {
   const titulo = SplitText.create('h1', { type: 'lines', mask: 'lines', linesClass: 'linha' });
   raiz.classList.remove('anima');
   gsap.timeline({ defaults: { ease: SAIDA, duration: 1 } })
     .from(titulo.lines, { yPercent: 115, stagger: 0.13, duration: 1.1, onComplete: () => titulo.revert() })
     .from('.abertura-texto > p', { y: 26, opacity: 0, stagger: 0.1 }, 0.45)
-    .from('.sala', { y: 70, opacity: 0, duration: 1.2 }, 0.3)
-    .from('.lugares .leds i', { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.025 }, 0.8);
+    .from('.cena', { y: 70, opacity: 0, duration: 1.2 }, 0.3);
 
   gsap.fromTo('.serra', { yPercent: -2 }, { yPercent: 6, scale: 1.08, ease: 'none', scrollTrigger: { trigger: '.noite', start: 'top top', end: 'bottom top', scrub: true } });
   if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const andar = gsap.quickTo('.serra', 'x', { duration: 1.4, ease: SAIDA });
-    document.querySelector('.noite').addEventListener('pointermove', (e) => andar((0.5 - e.clientX / innerWidth) * 36));
+    const noite = document.querySelector('.noite');
+    const mover = (e) => andar((0.5 - e.clientX / innerWidth) * 36);
+    noite.addEventListener('pointermove', mover);
+    return () => noite.removeEventListener('pointermove', mover);
   }
+  return () => {};
+}
+
+/* A cena: a ligação se desenha, o aparelho aparece e a imagem percorre o caminho. Passa pelos
+   quatro jeitos uma vez e para no primeiro toque da pessoa. */
+function cena() {
+  const caixa = document.getElementById('cena');
+  const desenho = document.getElementById('desenho');
+  const pontos = document.getElementById('pontos');
+  let atual = null;
+
+  const animar = ({ detail: modo }) => {
+    if (atual) atual.revert();
+    pontos.replaceChildren();
+    atual = gsap.context(() => {
+      const visiveis = (seletor) => [...desenho.querySelectorAll(seletor)].filter((e) => e.dataset.em.split(' ').includes(modo));
+      const fios = visiveis('.fios path');
+      const tronco = modo === 'amigos' ? fios.slice(0, 2) : fios;
+      const caminhos = modo === 'amigos' ? fios.slice(2).map((f) => [...tronco, f]) : [fios];
+      const linha = gsap.timeline();
+      linha.from('#legendas p:not([hidden])', { y: 14, opacity: 0, duration: 0.5, ease: SAIDA }, 0);
+      if (modo === 'sem') linha.from('.corte', { drawSVG: '0%', duration: 0.4, ease: 'power2.in' }, 0);
+      tronco.forEach((fio, i) => linha.from(fio, { drawSVG: '0%', duration: 0.4, ease: 'none' }, 0.15 + i * 0.4));
+      if (modo === 'amigos') linha.from(fios.slice(2), { drawSVG: '0%', duration: 0.4, ease: 'none' }, 0.95);
+      const chegou = 0.15 + caminhos[0].length * 0.4;
+      linha.from(visiveis('.aparelho'), { scale: 0, transformOrigin: '50% 50%', duration: 0.55, ease: 'back.out(2)', stagger: 0.1 }, chegou - 0.1);
+      caminhos.forEach((caminho, c) => {
+        for (let n = 0; n < 5; n += 1) {
+          const ponto = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          ponto.setAttribute('r', 6);
+          pontos.append(ponto);
+          gsap.set(ponto, { opacity: 0 });
+          const inicio = chegou + 0.35 + n * 0.5 + c * 0.12;
+          linha.set(ponto, { opacity: 1 }, inicio + 0.01);
+          caminho.forEach((fio, i) => linha.to(ponto, { duration: 0.45, ease: 'none', immediateRender: false, motionPath: { path: fio, align: fio, alignOrigin: [0.5, 0.5] } }, inicio + i * 0.45));
+          linha.set(ponto, { opacity: 0 }, inicio + caminho.length * 0.45);
+        }
+      });
+    }, caixa);
+  };
+  document.addEventListener('modo', animar);
+
+  const filme = gsap.timeline({ paused: true, delay: 0.9, onComplete: soltar });
+  for (const [i, modo] of ['casa', 'fora', 'sem', 'amigos', 'casa'].entries()) filme.call(() => mostrarModo(modo), null, i * 4.6);
+  function soltar() {
+    filme.kill();
+    for (const gesto of ['pointerdown', 'focusin']) caixa.removeEventListener(gesto, soltar);
+  }
+  for (const gesto of ['pointerdown', 'focusin']) caixa.addEventListener(gesto, soltar);
+  ScrollTrigger.create({ trigger: desenho, start: 'top 75%', once: true, onEnter: () => filme.play() });
+  return () => { soltar(); document.removeEventListener('modo', animar); if (atual) atual.revert(); pontos.replaceChildren(); };
+}
+
+/* A sala: os amigos pedem para entrar e os lugares acendem, uma vez */
+function salaDosAmigos() {
+  gsap.timeline({ scrollTrigger: { trigger: '.tv', start: 'top 82%' } })
+    .from('.sala', { y: 60, opacity: 0, duration: 1, ease: SAIDA })
+    .from('.lugares .leds i', { scale: 0, duration: 0.4, ease: 'back.out(3)', stagger: 0.025 }, 0.4);
 
   const chegada = ({ detail: lugar }) => {
     gsap.from(lugar.querySelector('.quem'), { x: 34, opacity: 0, duration: 0.7, ease: SAIDA, clearProps: 'all' });
@@ -56,7 +120,7 @@ function abertura() {
 
   /* A demonstração para no primeiro toque da pessoa na sala */
   const sala = document.getElementById('sala');
-  const filme = gsap.timeline({ paused: true, delay: 1.6, onComplete: soltar });
+  const filme = gsap.timeline({ paused: true, delay: 0.8, onComplete: soltar });
   for (const nome of ['Ana', 'João', 'Bia']) {
     filme.call(() => {
       salaDeExemplo = true;
@@ -72,11 +136,12 @@ function abertura() {
   }
   pedido.setAttribute('aria-live', 'off');
   for (const gesto of ['pointerdown', 'focusin']) sala.addEventListener(gesto, soltar);
-  ScrollTrigger.create({ trigger: '.tv', start: 'top 70%', once: true, onEnter: () => filme.play() });
+  ScrollTrigger.create({ trigger: '.tv', start: 'top 60%', once: true, onEnter: () => filme.play() });
   return () => { soltar(); document.removeEventListener('chegou', chegada); };
 }
 
 function titulos() {
+  gsap.from('.juntos .titulo p', { y: 26, opacity: 0, duration: 0.8, ease: SAIDA, stagger: 0.1, scrollTrigger: { trigger: '.juntos .titulo', start: 'top 75%' } });
   for (const h2 of document.querySelectorAll('.titulo h2, .rodape h2')) {
     const partes = SplitText.create(h2, { type: 'lines', mask: 'lines', linesClass: 'linha' });
     gsap.from(partes.lines, { yPercent: 115, duration: 0.9, ease: SAIDA, stagger: 0.1, scrollTrigger: { trigger: h2, start: 'top 88%' }, onComplete: () => partes.revert() });

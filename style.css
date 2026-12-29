@@ -57,6 +57,40 @@ h1 { font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem); line-height: 1; letter-s
 .abertura-texto > p:not(.acoes) { max-width: 34em; font-size: 1.1875rem; }
 .abertura-texto > .aviso { font-size: 1rem; color: #e6d8ff; }
 
+/* A cena: os quatro jeitos de jogar */
+.cena { display: grid; gap: 18px; background: rgb(18 7 42 / .78); border: 1px solid rgb(207 178 255 / .35); border-radius: 22px; padding: 22px; }
+.modos { display: flex; gap: 4px; }
+.modos button { flex: 1 1 auto; padding: .6em .4em; white-space: nowrap; border: 0; border-radius: 10px; background: transparent; color: #dccbff; font: 600 1rem/1.2 Outfit, system-ui, sans-serif; cursor: pointer; }
+.modos button:hover { background: rgb(255 255 255 / .1); }
+.modos [aria-pressed="true"], .modos [aria-pressed="true"]:hover { background: #fff; color: #4a12b0; }
+.cena svg { width: 100%; }
+.cena path, .cena rect { fill: none; stroke: #a98be0; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.cena .casa { stroke: rgb(207 178 255 / .45); }
+.cena .fios path { stroke: #9d62ff; stroke-width: 4; }
+.cena .ps5 { fill: var(--violeta); stroke: none; }
+.cena .aparelho rect { fill: #fff; stroke: none; }
+.cena .aparelho path { stroke: #fff; stroke-width: 5; }
+.cena circle { fill: #fff; }
+.cena .nuvem path { fill: #2a1258; transition: opacity .3s; }
+.cena [data-modo="casa"] .nuvem, .cena [data-modo="sem"] .nuvem { opacity: .75; }
+.cena .nuvem .corte { stroke: #ff8fa3; stroke-width: 6; }
+.cena text { fill: #dccbff; font: 400 20px Outfit, sans-serif; text-anchor: middle; }
+.cena .forte { fill: #fff; font-weight: 600; }
+.cena svg [data-em] { opacity: 0; }
+.cena [data-modo="casa"] [data-em~="casa"], .cena [data-modo="fora"] [data-em~="fora"], .cena [data-modo="sem"] [data-em~="sem"], .cena [data-modo="amigos"] [data-em~="amigos"] { opacity: 1; }
+.legendas { display: grid; }
+.legendas p { grid-area: 1 / 1; }
+.legendas b { display: block; font-size: 1.1875rem; }
+.legendas p[hidden] { display: block !important; visibility: hidden; }
+
+/* Com os amigos */
+.juntos { background: var(--noite); color: #fff; padding-block: clamp(64px, 8vw, 104px); }
+.juntos > div { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.juntos .titulo { margin: 0; gap: 22px; }
+.juntos .titulo p { color: #dccbff; }
+.juntos .botao { color: #fff; }
+.juntos :focus-visible { outline-color: #fff; }
+
 /* A sala: quatro lugares, com as luzes do número do jogador */
 .sala { display: grid; gap: 18px; }
 .tv { background: rgb(18 7 42 / .78); border: 1px solid rgb(207 178 255 / .35); border-radius: 22px; padding: 26px; }
@@ -167,11 +201,11 @@ details p { padding: 0 0 22px; max-width: 70ch; }
 .legal { max-width: 80ch; font-size: .9375rem; }
 
 /* Enquanto a animação de abertura não começa (antes.js) */
-.anima h1, .anima .abertura-texto > p, .anima .sala { visibility: hidden; }
+.anima h1, .anima .abertura-texto > p, .anima .cena { visibility: hidden; }
 .linha { padding-bottom: .16em; margin-bottom: -.16em; }
 
 @media (max-width: 860px) {
-  .abertura, .parte, .conselhos, .colunas, .gente { grid-template-columns: 1fr; }
+  .abertura, .juntos > div, .parte, .conselhos, .colunas, .gente { grid-template-columns: 1fr; }
   .abertura { gap: 44px; }
   .colunas { gap: 26px; }
 }
@@ -185,6 +219,9 @@ details p { padding: 0 0 22px; max-width: 70ch; }
   .entrar div { flex-direction: column; }
   .entrar .botao { justify-content: center; }
   .tv { padding: 20px; }
+  .cena { padding: 16px; }
+  .cena text { font-size: 24px; }
+  .modos { display: grid; grid-template-columns: 1fr 1fr; }
   .lugares li { grid-template-columns: 84px 1fr; gap: 14px; }
   .esquema.largo { display: none; }
   .esquema.estreito { display: block; max-width: 360px; }
