@@ -121,6 +121,15 @@ h1 { font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.75rem); line-height: 1; letter-s
 .entrar input::placeholder { color: #bfa9e8; }
 .entrar small { font-size: .9375rem; color: #e6d8ff; }
 
+/* Durante o jogo: a tela no app e as qualidades */
+.jogo { background: var(--nevoa); padding-block: clamp(64px, 8vw, 104px); }
+.jogo figure { display: grid; gap: 10px; }
+.jogo img { width: 100%; border-radius: 18px; }
+.qualidade { display: grid; grid-template-columns: 1fr 1.25fr; gap: 28px 56px; align-items: start; margin-top: 56px; }
+.qualidade > div:first-child { display: grid; gap: 14px; }
+.qualidade th:first-child { width: auto; }
+.qualidade td:first-child { font-weight: 600; }
+
 /* Baixar */
 .baixar, .rede, .como { padding-block: clamp(64px, 8vw, 104px); }
 .arquivos { list-style: none; padding: 0; border-top: 1.5px solid var(--traco); margin-bottom: 24px; }
@@ -205,7 +214,7 @@ details p { padding: 0 0 22px; max-width: 70ch; }
 .linha { padding-bottom: .16em; margin-bottom: -.16em; }
 
 @media (max-width: 860px) {
-  .abertura, .juntos > div, .parte, .conselhos, .colunas, .gente { grid-template-columns: 1fr; }
+  .abertura, .juntos > div, .qualidade, .parte, .conselhos, .colunas, .gente { grid-template-columns: 1fr; }
   .abertura { gap: 44px; }
   .colunas { gap: 26px; }
 }

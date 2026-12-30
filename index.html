@@ -121,10 +121,38 @@
   </div>
 </section>
 
+<section class="jogo" id="jogo">
+  <div class="faixa">
+    <div class="titulo">
+      <h2>Tudo à mão, sem sair do jogo.</h2>
+      <p>O jogo abre dentro do app. Ligue e desligue a tela, o controle e o som, ou troque a qualidade no meio da partida. Em tela cheia, sobra só um botão pequeno.</p>
+    </div>
+    <figure><img src="imagens/mac-tela.webp" width="1180" height="780" loading="lazy" alt="Tela do jogo dentro do app, com os botões tela, controle, som, qualidade, ver controles, abrir em janela, tela cheia e sair"><figcaption>A tela do jogo no computador, com uma imagem de exemplo</figcaption></figure>
+    <div class="qualidade">
+      <div>
+        <h3>A nitidez que a sua internet aguenta</h3>
+        <p>O dono escolhe a imagem de todos. Se a internet não der conta, ela baixa sozinha.</p>
+        <p>Cada pessoa ainda ajusta a própria tela: mais leve para um computador fraco, ou mais nítida. Isso não muda nada para os outros.</p>
+      </div>
+      <div class="rolar" tabindex="0" role="region" aria-label="Tabela de qualidade">
+      <table>
+        <thead><tr><th scope="col">Qualidade</th><th scope="col">Imagem</th><th scope="col">Envio do dono, por amigo</th></tr></thead>
+        <tbody>
+          <tr><td>Mínima</td><td>540p</td><td>2 Mbps</td></tr>
+          <tr><td>Recomendada</td><td>720p</td><td>4 Mbps</td></tr>
+          <tr><td>Alta</td><td>720p, mais limpa</td><td>7 Mbps</td></tr>
+          <tr><td>Excelente</td><td>1080p</td><td>11 Mbps</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="faixa baixar" id="baixar">
   <div class="titulo">
     <h2>Baixar</h2>
-    <p id="versao">Versão 0.9.9. Você precisa do programa do seu aparelho e do auxiliar do PS5.</p>
+    <p id="versao">Versão 0.11.0. Você precisa do programa do seu aparelho e do auxiliar do PS5.</p>
   </div>
   <ul class="arquivos">
     <li data-sistema="mac">
@@ -175,14 +203,14 @@
         <ol role="tabpanel" id="passos-windows" aria-labelledby="aba-windows" tabindex="0" hidden>
           <li>Extraia a <b>pasta inteira</b> do zip e abra <b>UPVORemote.exe</b>.</li>
           <li>Se o SmartScreen avisar, escolha <b>Mais informações &gt; Executar assim mesmo</b>.</li>
-          <li>Se o Firewall perguntar, marque redes <b>privadas e públicas</b> e permita.</li>
+          <li>Ao entrar no PS5 de um amigo, o Windows pergunta uma vez se o app pode usar a rede. Escolha <b>Sim</b>.</li>
         </ol>
         <ol role="tabpanel" id="passos-android" aria-labelledby="aba-android" tabindex="0" hidden>
           <li>Abra o arquivo <b>.apk</b> que você baixou.</li>
           <li>Quando o Android pedir, permita a instalação por essa fonte.</li>
         </ol>
       </div>
-      <figure><img src="imagens/mac-inicio.webp" width="1180" height="760" loading="lazy" alt="Menu principal no computador, com Meu PS5, PS5 de um amigo e a lista de amigos"><figcaption>O menu principal no computador</figcaption></figure>
+      <figure><img src="imagens/mac-inicio.webp" width="1180" height="760" loading="lazy" alt="Menu principal no computador, com Começar a jogar, Entrar no PS5 de um amigo e a lista de amigos"><figcaption>O menu principal no computador</figcaption></figure>
     </article>
 
     <article class="parte" id="auxiliar">
@@ -202,7 +230,7 @@
       <div>
         <h3>3. Conecte e jogue</h3>
         <ol>
-          <li>No computador, abra <b>Configuração do console</b>, digite o endereço que está na TV e escolha <b>Encontrar console</b>. No Android, toque em <b>Conectar meu PS5</b>.</li>
+          <li>No computador, abra <b>Meu PS5</b>, digite o endereço que está na TV e escolha <b>Encontrar console</b>. No Android, toque em <b>Conectar meu PS5</b>.</li>
           <li>Digite o código de 6 números. Só é pedido na primeira vez.</li>
           <li>Escolha <b>Parear localmente</b>. No Android isso é automático.</li>
           <li>Escolha <b>Começar a jogar</b> ou, no Android, <b>Jogar</b>.</li>
@@ -211,7 +239,7 @@
         <p class="dica">Se a internet cair, ligue o <b>Modo local</b> no menu principal do computador ou no app do Android. O app fala com o PS5 só pelo roteador.</p>
         <p class="cuidado">Se o app propuser criar um ID local para o perfil, os saves que já existem nele podem ficar inacessíveis. Use um perfil novo ou sem saves importantes.</p>
       </div>
-      <figure><img src="imagens/mac-console-1-procurar.webp" width="1180" height="820" loading="lazy" alt="Passo Encontrar, com o campo do endereço do console"><figcaption>Configuração do console, primeiro passo</figcaption></figure>
+      <figure><img src="imagens/mac-console-1-procurar.webp" width="1180" height="820" loading="lazy" alt="Passo Encontrar, com o campo do endereço do console"><figcaption>Meu PS5, primeiro passo</figcaption></figure>
     </article>
 
     <article class="parte" id="perfil">
@@ -251,7 +279,7 @@
           </div>
         </div>
       </div>
-      <figure><img src="imagens/mac-amigo-pergunta.webp" width="1180" height="620" loading="lazy" alt="Pergunta ao amigo: ver a tela ou usar só o controle"><figcaption>O que o amigo vê depois de aprovado</figcaption></figure>
+      <figure><img src="imagens/mac-amigo-pergunta.webp" width="1180" height="760" loading="lazy" alt="Pergunta ao amigo: ver a tela ou usar só o controle"><figcaption>O que o amigo vê depois de aprovado</figcaption></figure>
     </article>
 
     <div class="mapa">
@@ -279,8 +307,8 @@
   </div>
   <ul class="conselhos">
     <li><b>PS5 no cabo.</b> É o que mais ajuda. Nos amigos, use cabo ou Wi-Fi de 5 GHz.</li>
-    <li><b>Cerca de 4 Mbps de envio por amigo</b> na internet do dono, ou 12 com três. Se faltar, a qualidade baixa sozinha.</li>
-    <li><b>Todos na versão mais nova.</b> Desde a 0.9.9 a imagem vai em UDP, e um pedaço perdido não segura o resto.</li>
+    <li><b>Cerca de 4 Mbps de envio por amigo</b> na internet do dono, ou 12 com três, na qualidade Recomendada. Se faltar, ela baixa sozinha. Veja <a href="#jogo">as quatro qualidades</a>.</li>
+    <li><b>Todos na versão mais nova.</b> No PS5 e no aparelho de cada amigo. Com um app antigo na sala, a imagem de todos perde nitidez.</li>
     <li><b>Downloads e envios em pausa</b> na casa do dono durante a partida.</li>
   </ul>
 </section>
@@ -289,7 +317,11 @@
   <div class="faixa">
     <div class="titulo"><h2>Problemas comuns</h2></div>
     <div class="perguntas">
-      <details><summary>O código do amigo funciona, mas não conecta</summary><p>As duas internets não se ligaram direto. No Windows, escolha <b>Liberar no Firewall do Windows</b> e peça para entrar de novo. No roteador do PS5, ligue o <b>UPnP</b> ou abra a porta <b>UDP 41701</b> para o endereço do PS5. Se a operadora usa <b>CGNAT</b>, peça um IP público.</p></details>
+      <details><summary>O código do amigo funciona, mas não conecta</summary><p>As duas internets não se ligaram direto. No roteador do PS5, ligue o <b>UPnP</b> ou abra a porta <b>UDP 41701</b> para o endereço do PS5. Se a operadora usa <b>CGNAT</b>, peça um IP público.</p></details>
+      <details><summary>Os amigos só entram depois que eu abro o app no computador</summary><p>O PS5 podia ficar fora do ar depois de perder a rede, por exemplo no Modo Repouso. Atualize o auxiliar do PS5: agora ele volta sozinho.</p></details>
+      <details><summary>O Windows diz que protegeu o computador</summary><p>O app não tem assinatura digital. Se você baixou por esta página, escolha <b>Mais informações &gt; Executar assim mesmo</b>. As atualizações feitas pelo app não passam por esse aviso.</p></details>
+      <details><summary>A imagem dos amigos está pixelada</summary><p>O dono pode escolher <b>Alta</b> ou <b>Excelente</b> em <b>Qualidade</b>, se tiver envio de sobra. Todos precisam da versão mais nova.</p></details>
+      <details><summary>"Uso remoto conectado" aparece por cima do jogo</summary><p>É um aviso do próprio PS5. No console, abra <b>Configurações &gt; Sistema &gt; Uso remoto</b> e ligue <b>Ocultar status de conexão do Uso remoto</b>.</p></details>
       <details><summary>Meu controle desliga quando um amigo abre a tela</summary><p>A tela está usando o seu perfil. <a href="#perfil">Prepare um segundo perfil</a> e ela passa a usar o outro.</p></details>
       <details><summary>O app não acha o PS5</summary><p>Confira se o auxiliar está aberto no PS5 e se os dois estão na mesma rede. No Mac, veja <b>Ajustes do Sistema &gt; Privacidade e Segurança &gt; Rede Local</b>.</p></details>
       <details><summary>A tela demora para abrir ou não abre</summary><p>Com o segundo perfil pronto, ela já fica aberta enquanto houver amigos na sala. Se falhar, abra <b>Registro</b> no PS5 logo depois: a página diz em que passo parou.</p></details>
